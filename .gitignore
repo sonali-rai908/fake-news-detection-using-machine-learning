@@ -24,3 +24,6 @@ Thumbs.db
 # Dataset files
 dataset/*.csv
 dataset/*.zip
+
+# Node dependencies
+**/node_modules/

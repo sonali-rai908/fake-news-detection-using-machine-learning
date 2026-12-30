@@ -1,9 +1,10 @@
 
 import streamlit as st
+from pathlib import Path
 
 from authentication.auth import (
-    signup_user,
     login_user,
+    signup_user,
     logout_user,
     send_password_reset
 )
@@ -14,14 +15,33 @@ from authentication.auth import (
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Fake News Detection",
-    page_icon="📰",
-    layout="centered"
+    page_title="News Suraksha",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="collapsed"
 )
 
 
 # --------------------------------------------------
-# SESSION STATE INITIALIZATION
+# LOAD GLOBAL CSS
+# --------------------------------------------------
+
+def load_css():
+    css_path = Path(__file__).resolve().parent / "assets" / "style.css"
+
+    if css_path.exists():
+        with open(css_path, "r", encoding="utf-8") as file:
+            st.markdown(
+                f"<style>{file.read()}</style>",
+                unsafe_allow_html=True
+            )
+
+
+load_css()
+
+
+# --------------------------------------------------
+# SESSION STATE
 # --------------------------------------------------
 
 if "user" not in st.session_state:
@@ -35,280 +55,241 @@ if "refresh_token" not in st.session_state:
 
 
 # --------------------------------------------------
-# APPLICATION HEADER
+# AUTHENTICATION PAGE
 # --------------------------------------------------
 
-st.title("📰 Fake News Detection System")
-st.write("AI-powered Fake and Real News Classification")
+def authentication_page():
 
-st.divider()
+    st.title("🔐 Your News Suraksha Account")
+    st.caption("Login or create an account to access your news analysis.")
 
+    # Logged-in user view
+    if st.session_state.user:
 
-# --------------------------------------------------
-# LOGGED-IN USER DASHBOARD
-# --------------------------------------------------
+        user_email = st.session_state.user.email
 
-if (
-    st.session_state.user
-    and st.session_state.access_token
-    and st.session_state.refresh_token
-):
+        st.success("You are successfully logged in.")
+        st.write(f"**Logged in as:** {user_email}")
 
-    st.success("You are logged in successfully!")
+        if st.button("Logout", type="primary"):
 
-    st.subheader("Welcome to your Dashboard")
+            try:
+                logout_user(
+                    st.session_state.access_token,
+                    st.session_state.refresh_token
+                )
 
-    st.write(
-        "Email:",
-        st.session_state.user.email
-    )
+                st.session_state.user = None
+                st.session_state.access_token = None
+                st.session_state.refresh_token = None
 
-    st.info(
-        "Your authentication session is active."
-    )
+                st.success("You have been logged out.")
+                st.rerun()
 
-    if st.button("Logout", use_container_width=True):
+            except Exception as error:
+                st.error(f"Logout failed: {error}")
 
-        try:
-            logout_user(
-                st.session_state.access_token,
-                st.session_state.refresh_token
-            )
+        return
 
-            st.session_state.user = None
-            st.session_state.access_token = None
-            st.session_state.refresh_token = None
-
-            st.success("Logged out successfully!")
-            st.rerun()
-
-        except Exception as e:
-
-            print(
-                "LOGOUT ERROR:",
-                type(e).__name__,
-                str(e)
-            )
-
-            st.error(
-                "Logout failed. Please try again."
-            )
-
-
-# --------------------------------------------------
-# AUTHENTICATION INTERFACE
-# --------------------------------------------------
-
-else:
-
+    # Login, Signup and Forgot Password
     login_tab, signup_tab, forgot_tab = st.tabs(
         ["Login", "Sign Up", "Forgot Password"]
     )
 
-
-    # --------------------------------------------------
     # LOGIN
-    # --------------------------------------------------
-
     with login_tab:
 
-        st.subheader("Login to Your Account")
+        st.subheader("Welcome Back")
 
-        login_email = st.text_input(
-            "Email Address",
-            key="login_email"
-        )
+        with st.form("login_form"):
 
-        login_password = st.text_input(
-            "Password",
-            type="password",
-            key="login_password"
-        )
+            email = st.text_input("Email Address")
+            password = st.text_input(
+                "Password",
+                type="password"
+            )
 
-        if st.button(
-            "Login",
-            use_container_width=True
-        ):
+            login_button = st.form_submit_button(
+                "Login",
+                type="primary",
+                use_container_width=True
+            )
 
-            if not login_email or not login_password:
+        if login_button:
 
-                st.warning(
-                    "Please enter email and password."
-                )
+            if not email or not password:
+                st.warning("Please enter both email and password.")
 
             else:
-
                 try:
-
-                    response = login_user(
-                        login_email.strip(),
-                        login_password
-                    )
+                    response = login_user(email, password)
 
                     if response.user and response.session:
 
                         st.session_state.user = response.user
-
                         st.session_state.access_token = (
                             response.session.access_token
                         )
-
                         st.session_state.refresh_token = (
                             response.session.refresh_token
                         )
 
                         st.success("Login successful!")
-
                         st.rerun()
 
                     else:
-
                         st.error(
-                            "Login failed. No active session received."
+                            "Login could not be completed. "
+                            "Please check your email verification."
                         )
 
-                except Exception as e:
+                except Exception as error:
+                    st.error(f"Login failed: {error}")
 
-                    print(
-                        "LOGIN ERROR:",
-                        type(e).__name__,
-                        str(e)
-                    )
-
-                    st.error(
-                        "Login failed. Check your credentials "
-                        "or email verification status."
-                    )
-
-
-    # --------------------------------------------------
-    # SIGNUP
-    # --------------------------------------------------
-
+    # SIGN UP
     with signup_tab:
 
-        st.subheader("Create a New Account")
+        st.subheader("Create Your Account")
 
-        signup_email = st.text_input(
-            "Email Address",
-            key="signup_email"
-        )
+        with st.form("signup_form"):
 
-        signup_password = st.text_input(
-            "Password",
-            type="password",
-            key="signup_password"
-        )
+            name = st.text_input("Full Name")
+            email = st.text_input("Email Address", key="signup_email")
+            password = st.text_input(
+                "Password",
+                type="password",
+                key="signup_password"
+            )
+            confirm_password = st.text_input(
+                "Confirm Password",
+                type="password"
+            )
 
-        confirm_password = st.text_input(
-            "Confirm Password",
-            type="password",
-            key="confirm_password"
-        )
+            signup_button = st.form_submit_button(
+                "Create Account",
+                type="primary",
+                use_container_width=True
+            )
 
-        if st.button(
-            "Create Account",
-            use_container_width=True
-        ):
+        if signup_button:
 
-            if not signup_email or not signup_password:
+            if not name or not email or not password or not confirm_password:
+                st.warning("Please fill in all the fields.")
 
-                st.warning(
-                    "Please fill in all fields."
-                )
+            elif len(password) < 8:
+                st.warning("Password must contain at least 8 characters.")
 
-            elif signup_password != confirm_password:
-
+            elif password != confirm_password:
                 st.error("Passwords do not match.")
 
-            elif len(signup_password) < 8:
-
-                st.warning(
-                    "Password must contain at least 8 characters."
-                )
-
             else:
-
                 try:
+                    response = signup_user(email, password)
 
-                    response = signup_user(
-                        signup_email.strip(),
-                        signup_password
-                    )
-
-                    if response.session:
-
+                    if response.user:
                         st.success(
                             "Account created successfully! "
-                            "You can now log in."
+                            "Please verify your email if required, "
+                            "then log in."
                         )
-
                     else:
+                        st.error("Account creation could not be completed.")
 
-                        st.success(
-                            "Signup request successful! "
-                            "Please verify your email before logging in."
-                        )
+                except Exception as error:
+                    st.error(f"Sign up failed: {error}")
 
-                except Exception as e:
-
-                    print(
-                        "SIGNUP ERROR:",
-                        type(e).__name__,
-                        str(e)
-                    )
-
-                    st.error(
-                        "Unable to create account. "
-                        "Please check your details and try again."
-                    )
-
-
-    # --------------------------------------------------
     # FORGOT PASSWORD
-    # --------------------------------------------------
-
     with forgot_tab:
 
         st.subheader("Reset Your Password")
-
-        reset_email = st.text_input(
-            "Registered Email Address",
-            key="reset_email"
+        st.write(
+            "Enter your registered email address to receive "
+            "a password reset link."
         )
 
-        if st.button(
-            "Send Reset Link",
-            use_container_width=True
-        ):
+        with st.form("forgot_password_form"):
+
+            reset_email = st.text_input(
+                "Registered Email Address"
+            )
+
+            reset_button = st.form_submit_button(
+                "Send Reset Link",
+                type="primary",
+                use_container_width=True
+            )
+
+        if reset_button:
 
             if not reset_email:
-
-                st.warning(
-                    "Please enter your registered email."
-                )
+                st.warning("Please enter your registered email.")
 
             else:
-
                 try:
-
-                    send_password_reset(
-                        reset_email.strip()
-                    )
+                    send_password_reset(reset_email)
 
                     st.success(
-                        "If the account exists, a password reset "
-                        "email will be sent."
+                        "If the email is registered, a password "
+                        "reset link will be sent."
                     )
 
-                except Exception as e:
+                except Exception as error:
+                    st.error(f"Unable to send reset link: {error}")
 
-                    print(
-                        "PASSWORD RESET ERROR:",
-                        type(e).__name__,
-                        str(e)
-                    )
 
-                    st.error(
-                        "Unable to process the reset request."
-                    )
+# --------------------------------------------------
+# MAIN NAVIGATION
+# --------------------------------------------------
+
+home_page = st.Page(
+    "pages/1_Home.py",
+    title="Home",
+    icon="🏠",
+    default=True
+)
+
+about_page = st.Page(
+    "pages/2_About.py",
+    title="About",
+    icon="ℹ️"
+)
+
+detect_page = st.Page(
+    "pages/3_Detect_News.py",
+    title="Detect News",
+    icon="🔍"
+)
+
+history_page = st.Page(
+    "pages/4_Prediction_History.py",
+    title="Prediction History",
+    icon="📜"
+)
+
+analytics_page = st.Page(
+    "pages/5_Analytics.py",
+    title="Analytics",
+    icon="📊"
+)
+
+account_page = st.Page(
+    authentication_page,
+    title="Account",
+    icon="🔐"
+)
+
+navigation = st.navigation(
+    {
+        "Explore": [
+            home_page,
+            about_page,
+            detect_page,
+            history_page,
+            analytics_page
+        ],
+        "Account": [account_page]
+    },
+    position="top"
+)
+
+navigation.run()

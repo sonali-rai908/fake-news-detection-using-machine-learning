@@ -1,0 +1,195 @@
+
+:root {
+  /* Brand Colors */
+  --color-emerald-dark: #102A27;
+  --color-emerald: #24534A;
+  --color-emerald-light: #367064;
+  --color-champagne: #D9AD61;
+  --color-champagne-light: #E8C98F;
+
+  /* Background Colors */
+  --color-background: #F4F0E6;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F8F6F0;
+  --color-surface-muted: #EAE6DC;
+
+  /* Text Colors */
+  --color-text-primary: #172D29;
+  --color-text-secondary: #65736D;
+  --color-text-muted: #89938D;
+  --color-text-light: #F4F0E6;
+
+  /* Status Colors */
+  --color-success: #27845D;
+  --color-success-bg: #E7F4EC;
+  --color-danger: #C44E4E;
+  --color-danger-bg: #FBECEC;
+  --color-warning: #B77B28;
+  --color-warning-bg: #FFF4DD;
+  --color-info: #3979A8;
+  --color-info-bg: #EAF3FA;
+
+  /* Borders */
+  --color-border: #E2DED3;
+  --color-border-strong: #CFC9BA;
+
+  /* Typography */
+  --font-primary: "Inter", "Segoe UI", sans-serif;
+  --font-heading: "Inter", "Segoe UI", sans-serif;
+
+  /* Font Sizes */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 1rem;
+  --font-md: 1.125rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.5rem;
+  --font-2xl: 1.875rem;
+  --font-3xl: 2.25rem;
+  --font-4xl: 3rem;
+
+  /* Font Weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(16, 42, 39, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 42, 39, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 42, 39, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 76px;
+  --topbar-height: 76px;
+  --page-max-width: 1440px;
+
+  /* Semantic Theme Variables - Light */
+  --bg-page: var(--color-background);
+  --bg-section-alt: var(--color-surface-soft);
+  --bg-navbar: rgba(255, 255, 255, 0.88);
+  --bg-card: var(--color-surface);
+  --bg-card-elevated: #FFFFFF;
+  --bg-input: var(--color-surface);
+  --bg-chip: var(--color-surface-soft);
+
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-on-accent: #FFFFFF;
+
+  --border-subtle: var(--color-border);
+  --border-strong: var(--color-border-strong);
+
+  --accent-primary: var(--color-emerald-dark);
+  --accent-hover: var(--color-emerald);
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: var(--color-emerald-dark);
+
+  --shadow-card: var(--shadow-md);
+  --glow-accent: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* ========================================
+   NEWS SURAKSHA - DARK THEME
+======================================== */
+
+:root[data-theme="dark"] {
+  /* Brand Colors */
+  --color-emerald-dark: #071B2B;
+  --color-emerald: #0F766E;
+  --color-emerald-light: #2DD4BF;
+  --color-champagne: #67E8F9;
+  --color-champagne-light: #A5F3FC;
+
+  /* Background Colors */
+  --color-background: #07111F;
+  --color-surface: #101E2D;
+  --color-surface-soft: #152638;
+  --color-surface-muted: #1C3044;
+
+  /* Text Colors */
+  --color-text-primary: #F1F7FB;
+  --color-text-secondary: #C0D0DC;
+  --color-text-muted: #91A7B8;
+  --color-text-light: #F1F7FB;
+
+  /* Status Colors */
+  --color-success: #4ADE80;
+  --color-success-bg: #123B32;
+  --color-danger: #FDA4AF;
+  --color-danger-bg: #482431;
+  --color-warning: #FCD34D;
+  --color-warning-bg: #44351A;
+  --color-info: #7DD3FC;
+  --color-info-bg: #17364D;
+
+  /* Borders */
+  --color-border: #294052;
+  --color-border-strong: #3B596D;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.40);
+
+  /* Semantic Theme Variables - Dark */
+  --bg-page: #07111F;
+  --bg-section-alt: #0B1928;
+  --bg-navbar: rgba(16, 30, 45, 0.94);
+  --bg-card: #101E2D;
+  --bg-card-elevated: #172A3D;
+  --bg-input: #0D1A29;
+  --bg-chip: #1A3042;
+
+  --text-primary: #F1F7FB;
+  --text-secondary: #C0D0DC;
+  --text-muted: #A5B8C7;
+  --text-on-accent: #04151D;
+
+  --border-subtle: #294052;
+  --border-strong: #456276;
+
+  --accent-primary: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --btn-secondary-bg: #172A3D;
+  --btn-secondary-text: #EAF7FA;
+
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.30);
+  --glow-accent: 0 0 28px rgba(45, 212, 191, 0.13);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
